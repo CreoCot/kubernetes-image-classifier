@@ -17,6 +17,7 @@ tasks:
   # --- Environment ---
   setup:
     desc: "Sync dependencies via uv"
+    silent: true
     internal: true
     sources: [pyproject.toml, uv.lock]
     generates: [.venv/pyvenv.cfg]
@@ -35,6 +36,7 @@ tasks:
   # --- Quality ---
   lint:
     desc: "Fast lint + forward"
+    silent: true
     deps: [setup]
     aliases: [l]
     cmds:
@@ -85,11 +87,13 @@ tasks:
   
   k8s-apply:
     internal: true
+    silent: true
     cmds:
       - kubectl apply -R -f k8s/
 
   k8s-setup-monitoring:
     internal: true
+    silent: true
     status:
       - helm status kube-prom -n monitoring >/dev/null 2>&1
     cmds:

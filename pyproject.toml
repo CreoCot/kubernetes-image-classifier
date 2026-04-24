@@ -26,10 +26,7 @@ torchvision = { index = "pytorch-cpu" }
 managed = true
 
 [dependency-groups]
-dev = [
-    "ruff>=0.6.0",
-    "locust>=2.31.0",
-]
+dev = ["ruff>=0.6.0", "locust>=2.31.0"]
 
 [tool.ruff]
 line-length = 88
@@ -37,26 +34,26 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = [
-    "E",        # pycodestyle (style erros)
-    "W",        # pycodestyle (style warnings)
-    "F",        # Pyflakes (flakes)
-    "I",        # isort (import sort)
-    "UP",       # pyupgrade (transforms old syntax to Python 3.12)
-    "B",        # flake8-bugbear (find bugs)
-    "SIM",      # flake8-simplify (simplifies the code)
-    "N",        # pep8-naming (checks that classes are CamelCase, and functions with variables are snake_case)
-    "C4",       # flake8-comprehensions (optimizes dictionaries and lists)
-    "RUF",      # Rules of the Ruff
-    "ASYNC",    # Async code check
-    "PTH",      # pathlib instead of os.path
-    "D",        # pydocstyle (docstring check)
+    "E",     # pycodestyle (style erros)
+    "W",     # pycodestyle (style warnings)
+    "F",     # Pyflakes (flakes)
+    "I",     # isort (import sort)
+    "UP",    # pyupgrade (transforms old syntax to Python 3.12)
+    "B",     # flake8-bugbear (find bugs)
+    "SIM",   # flake8-simplify (simplifies the code)
+    "N",     # pep8-naming (checks that classes are CamelCase, and functions with variables are snake_case)
+    "C4",    # flake8-comprehensions (optimizes dictionaries and lists)
+    "RUF",   # Rules of the Ruff
+    "ASYNC", # Async code check
+    "PTH",   # pathlib instead of os.path
+    "D",     # pydocstyle (docstring check)
 ]
 
 ignore = [
-    "B008",     # Allows Depends() in functions arguments
-    "D100",     # Missing docstring in public module
-    "D104",     # Missing docstring in public package (usually for __init__.py)
-    "D107",     # Missing docstring in __init__ (redundant if class has docstring)
+    "B008", # Allows Depends() in functions arguments
+    "D100", # Missing docstring in public module
+    "D104", # Missing docstring in public package (usually for __init__.py)
+    "D107", # Missing docstring in __init__ (redundant if class has docstring)
 ]
 
 [tool.ruff.lint.pydocstyle]
@@ -68,6 +65,6 @@ known-first-party = ["app"]
 combine-as-imports = true
 
 [tool.ruff.format]
-# Включаем форматирование (замена Black)
+# Enable Formatting
 quote-style = "double"
 indent-style = "space"
