@@ -43,6 +43,11 @@ instrumentator.instrument(app).expose(app)
 
 @app.middleware("http")
 async def force_close_connection(request: Request, call_next):
+    """Forces the closure of the HTTP connection after each request.
+
+    Sets the 'Connection: close' header in the response to prevent
+    persistent (keep-alive) connections.
+    """
     response = await call_next(request)
     response.headers["Connection"] = "close"
     return response
